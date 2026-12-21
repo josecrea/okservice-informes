@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Informes de visita · #Okservice.es</title>
+<meta name="description" content="Informe fotográfico de visita técnica. Funciona sin cobertura.">
+<meta name="theme-color" content="#E8600F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--ink:#14110F;--bone:#F7F3EC;--na:#E8600F;--gris:#5E5750;--linea:#E6DFD4;--ok:#1F8A5B;--rojo:#C0392B}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.4;color:var(--ink);background:var(--bone);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+header img{height:30px}
+header h1{font-size:17px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{border:0;background:none;font-size:26px;line-height:1;padding:4px 8px 4px 0;color:var(--na);cursor:pointer}
+main{padding:14px;max-width:760px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:2px}
+.muted{color:var(--gris);font-size:14px}
+.row{display:flex;gap:10px;align-items:center}
+.row > *{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;font-weight:700;font-size:16px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;background:var(--na);color:#fff;width:100%}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--linea)}
+.btn.ok{background:var(--ok)}
+.btn.peq{width:auto;padding:9px 12px;font-size:14px;border-radius:9px}
+.btn.rojo{background:#fff;color:var(--rojo);border:1.5px solid #f0c9c4}
+.btn:disabled{opacity:.5}
+label{display:block;font-size:13px;font-weight:700;color:var(--gris);margin:12px 0 4px;letter-spacing:.04em;text-transform:uppercase}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:12px 13px;border-radius:10px;border:1.5px solid var(--linea);background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--na)}
+textarea{min-height:64px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 13px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--na);border-color:var(--na);color:#fff}
+.chip small{font-weight:400;opacity:.75}
+.est{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
+.est .th{width:64px;height:64px;border-radius:10px;background:#eee;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;color:#bbb}
+.est .t{flex:1;min-width:0}.est .t b{display:block;font-size:17px}
+.est .n{font-weight:800;color:var(--na);font-size:20px}
+.foto{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.foto img{width:100%;max-height:46vh;object-fit:contain;background:#111;display:block}
+.foto .b{padding:12px}
+.cant{display:flex;align-items:center;gap:0;border:1.5px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff}
+.cant button{width:52px;height:48px;border:0;background:#fff;font-size:24px;font-weight:700;color:var(--na);cursor:pointer}
+.cant span{flex:1;text-align:center;font-weight:800;font-size:20px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--linea);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.bar .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:30;max-width:92vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.vacio{text-align:center;color:var(--gris);padding:40px 10px}
+.vacio b{display:block;font-size:40px;margin-bottom:8px}
+.res table{width:100%;border-collapse:collapse;font-size:15px}
+.res td,.res th{padding:7px 6px;border-bottom:1px solid var(--linea);text-align:left}
+.res th{font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+.res td.n{text-align:right;font-weight:700}
+.inst{background:#fff7f0;border:1px solid #f6d2bb;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <button class="back hidden" id="back" aria-label="Volver">‹</button>
+  <img src="logo-okservice.png" alt="#Okservice.es">
+  <h1 id="titulo">Informes de visita</h1>
+</header>
+<main id="main"></main>
+<div class="bar" id="bar"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" class="hidden" multiple>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
