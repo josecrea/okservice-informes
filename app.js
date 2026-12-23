@@ -1,8 +1,8 @@
-/* Informes de visita · #Okservice.es · v0.1.0
+/* Informes de visita · #Okservice.es · v0.1.1
    Todo se guarda en el móvil (IndexedDB). Sin cuentas ni servidor. */
 'use strict';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const CODIGOS = [
   ['TC2', 'enchufe schuko'], ['C2', 'conmutador'], ['X2', 'cruce'], ['I1', 'interruptor'], ['I2', 'interruptor doble'],
   ['TP2', 'tapa'], ['IB', 'bipolar'], ['PL', 'punto de luz'], ['TV', 'toma TV'], ['RJ45', 'toma datos'],
@@ -186,7 +186,7 @@ async function verEstancia() {
       <div class="b">
         <div class="chips cod">${CODIGOS.map(([k, d]) => `<button class="chip ${f.codigo === k ? 'on' : ''}" data-v="${k}">${k} <small>${d}</small></button>`).join('')}</div>
         <div class="row" style="margin-top:10px">
-          <div class="cant"><button data-d="-1">−</button><span>${f.cantidad || 1}</span><button data-d="1">＋</button></div>
+          <div class="cant"><button data-d="-1" aria-label="Uno menos">−</button><span>${f.cantidad || 1}</span><button data-d="1" aria-label="Uno más">＋</button></div>
           <select class="marco">${MARCOS.map(([k, d]) => `<option value="${k}" ${f.marco === k ? 'selected' : ''}>${d}${k ? ' (' + k + ')' : ''}</option>`).join('')}</select>
         </div>
         <input class="nota" placeholder="Nota (p. ej. «mover 20 cm», «sin tierra», «cambiar por LED»)" value="${esc(f.nota)}" style="margin-top:10px">

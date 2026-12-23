@@ -13,44 +13,46 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--ink:#14110F;--bone:#F7F3EC;--na:#E8600F;--gris:#5E5750;--linea:#E6DFD4;--ok:#1F8A5B;--rojo:#C0392B}
+:root{--ink:#14110F;--bone:#F7F3EC;--na:#E8600F;--na-t:#C24A06;--gris:#5E5750;--linea:#E6DFD4;--borde:#948A7D;--ok:#1B7A50;--rojo:#C0392B}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.4;color:var(--ink);background:var(--bone);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
 header img{height:30px}
 header h1{font-size:17px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.back{border:0;background:none;font-size:26px;line-height:1;padding:4px 8px 4px 0;color:var(--na);cursor:pointer}
+.back{border:0;background:none;font-size:30px;line-height:1;width:48px;height:48px;margin:-6px 0 -6px -12px;color:var(--na-t);cursor:pointer}
 main{padding:14px;max-width:760px;margin:0 auto}
 .card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
 .card h3{font-size:17px;margin-bottom:2px}
 .muted{color:var(--gris);font-size:14px}
 .row{display:flex;gap:10px;align-items:center}
 .row > *{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;font-weight:700;font-size:16px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;background:var(--na);color:#fff;width:100%}
-.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--linea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;font-weight:700;font-size:16px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;background:var(--na-t);color:#fff;width:100%;min-height:48px}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--borde)}
 .btn.ok{background:var(--ok)}
 .btn.peq{width:auto;padding:9px 12px;font-size:14px;border-radius:9px}
-.btn.rojo{background:#fff;color:var(--rojo);border:1.5px solid #f0c9c4}
+.btn.rojo{background:#fff;color:var(--rojo);border:1.5px solid var(--rojo)}
 .btn:disabled{opacity:.5}
 label{display:block;font-size:13px;font-weight:700;color:var(--gris);margin:12px 0 4px;letter-spacing:.04em;text-transform:uppercase}
-input,select,textarea{width:100%;font:inherit;font-size:17px;padding:12px 13px;border-radius:10px;border:1.5px solid var(--linea);background:#fff;color:var(--ink);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--na)}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:12px 13px;border-radius:10px;border:1.5px solid var(--borde);background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--na-t);box-shadow:0 0 0 2px var(--na-t)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn:active,.chip:active,.cant button:active,.est:active{filter:brightness(.92)}
 textarea{min-height:64px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 13px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
-.chip.on{background:var(--na);border-color:var(--na);color:#fff}
-.chip small{font-weight:400;opacity:.75}
+.chip{border:1.5px solid var(--borde);background:#fff;color:var(--ink);border-radius:999px;min-height:48px;padding:8px 15px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--na-t);border-color:var(--na-t);color:#fff}
+.chip small{font-weight:400;font-size:13px}
 .est{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
 .est .th{width:64px;height:64px;border-radius:10px;background:#eee;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;color:#bbb}
 .est .t{flex:1;min-width:0}.est .t b{display:block;font-size:17px}
-.est .n{font-weight:800;color:var(--na);font-size:20px}
+.est .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--na-t);font-size:20px}
 .foto{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;margin-bottom:12px}
 .foto img{width:100%;max-height:46vh;object-fit:contain;background:#111;display:block}
 .foto .b{padding:12px}
-.cant{display:flex;align-items:center;gap:0;border:1.5px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff}
-.cant button{width:52px;height:48px;border:0;background:#fff;font-size:24px;font-weight:700;color:var(--na);cursor:pointer}
-.cant span{flex:1;text-align:center;font-weight:800;font-size:20px}
+.cant{display:flex;align-items:center;gap:0;border:1.5px solid var(--borde);border-radius:10px;overflow:hidden;background:#fff}
+.cant button{width:52px;height:48px;border:0;background:#fff;font-size:24px;font-weight:700;color:var(--na-t);cursor:pointer}
+.cant span{flex:1;text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--linea);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
 .bar .btn{flex:1}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:30;max-width:92vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -63,6 +65,7 @@ textarea{min-height:64px;resize:vertical}
 .res td.n{text-align:right;font-weight:700}
 .inst{background:#fff7f0;border:1px solid #f6d2bb;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
 .hidden{display:none !important}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -73,7 +76,7 @@ textarea{min-height:64px;resize:vertical}
 </header>
 <main id="main"></main>
 <div class="bar" id="bar"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="cam" accept="image/*" capture="environment" class="hidden" multiple>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="app.js"></script>
